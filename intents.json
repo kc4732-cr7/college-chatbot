@@ -1,0 +1,24 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["Hi", "Hello", "Hey"],
+      "responses": ["Hello! How can I help you regarding the college?"]
+    },
+    {
+      "tag": "admission",
+      "patterns": ["How can I apply?", "Tell me the admission process"],
+      "responses": ["You can apply online through our official college website. Visit the admissions section for all details."]
+    },
+    {
+      "tag": "fees",
+      "patterns": ["What is the fees?", "Fee structure?"],
+      "responses": ["The fee structure is in the 'Fees' section of our website. Fees depend on your course and year."]
+    },
+    {
+      "tag": "courses",
+      "patterns": ["What courses are available?", "List courses", "Which courses offered?"],
+      "responses": ["We offer B.Tech, BBA, BCA, MBA, MCA, and more. See our courses page for all options!"]
+    }
+  ]
+}

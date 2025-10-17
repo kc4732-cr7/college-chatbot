@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>College Chatbot</title>
+    <style>
+      body { font-family: Arial; margin: 40px; }
+      #chat { width: 400px; margin: auto; }
+      #messages { min-height: 200px; border: 1px solid #ccc; padding: 10px; }
+      .user { font-weight: bold; color: blue; }
+      .bot { font-style: italic; color: green; }
+    </style>
+</head>
+<body>
+<div id="chat">
+    <h2>College Chatbot</h2>
+    <div id="messages"></div>
+    <input type="text" id="input" placeholder="Ask me something..." autofocus>
+    <button onclick="sendMsg()">Send</button>
+</div>
+<script>
+function addMsg(txt, cls) {
+    document.getElementById('messages').innerHTML += `<div class='${cls}'>${txt}</div>`;
+}
+function sendMsg() {
+    var txt = document.getElementById('input').value;
+    if(!txt) return;
+    addMsg('You: ' + txt, 'user');
+    fetch('/chat', {
+      method:'POST',
+      headers:{'Content-Type': 'application/json'},
+      body: JSON.stringify({message: txt})
+     })
+    .then(r => r.json())
+    .then(data => addMsg('Bot: ' + data.response, 'bot'));
+    document.getElementById('input').value = '';
+}
+</script>
+</body>
+</html>
